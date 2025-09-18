@@ -1,0 +1,97 @@
+--[[
+   169 MAIN SCRIPT V2 (With Key System)
+   Author: Temzy
+   Key: TEMZ-ON-YOP
+--]]
+
+--// Load Rayfield Library
+local Rayfield = loadstring(game:HttpGet("https://sirius.menu/rayfield"))()
+
+--// Window Setup
+local Window = Rayfield:CreateWindow({
+   Name = "169 MAIN SCRIPT V2",
+   LoadingTitle = "169 MAIN SCRIPT V2",
+   LoadingSubtitle = "by Temzy",
+   ConfigurationSaving = {
+      Enabled = true,
+      FolderName = "169MainConfig",
+      FileName = "169Config"
+   },
+   Discord = {
+      Enabled = false,
+      Invite = "",
+      RememberJoins = false
+   },
+
+   --// Key System Settings
+   KeySystem = true,
+   KeySettings = {
+      Title = "169 Key System",
+      Subtitle = "Enter the access key",
+      Note = "DM Temzy for the key",
+      FileName = "169KeySave",
+      SaveKey = true,
+      GrabKeyFromSite = false,
+      Key = {"TEMZ-ON-YOP"} -- ✅ Ito lang valid key
+   }
+})
+
+--// Tabs
+local MainTab   = Window:CreateTab("Main Script", 4483362458)
+local GunTab    = Window:CreateTab("Gun Spawner", 4483362458)
+local AladiaTab = Window:CreateTab("Aladia", 4483362458)
+
+--// Helper function for spawning weapons
+local function spawnWeapon(weaponName)
+   local tool = game.ReplicatedStorage:FindFirstChild("Weapons") and game.ReplicatedStorage.Weapons:FindFirstChild(weaponName)
+   if tool then
+      tool:Clone().Parent = game.Players.LocalPlayer.Backpack
+   else
+      warn(weaponName .. " not found in ReplicatedStorage.Weapons")
+   end
+end
+
+--// Gun Spawner Buttons
+GunTab:CreateButton({
+   Name = "Silent Pistol [169]",
+   Callback = function()
+      spawnWeapon("SilentPistol")
+   end,
+})
+
+GunTab:CreateButton({
+   Name = "Desert Deagle [169]",
+   Callback = function()
+      spawnWeapon("DesertDeagle")
+   end,
+})
+
+GunTab:CreateButton({
+   Name = "Glock-19 [169]",
+   Callback = function()
+      spawnWeapon("Glock19")
+   end,
+})
+
+GunTab:CreateButton({
+   Name = "Glock-17 [169]",
+   Callback = function()
+      spawnWeapon("Glock17")
+   end,
+})
+
+--// Example Main Script Feature
+MainTab:CreateButton({
+   Name = "Print Hello",
+   Callback = function()
+      print("Hello from Main Script!")
+   end,
+})
+
+--// Example Aladia Feature
+AladiaTab:CreateButton({
+   Name = "Activate Aladia Effect",
+   Callback = function()
+      print("Aladia effect triggered!")
+   end,
+})
